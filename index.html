@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="業務日報">
+<meta name="theme-color" content="#3d6b5e">
+<title>業務日報</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjM2IiBmaWxsPSIjM2Q2YjVlIi8+PHJlY3QgeD0iNzMiIHk9IjM4IiB3aWR0aD0iMzQiIGhlaWdodD0iOTYiIHJ4PSI3IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIzOCIgeT0iNzMiIHdpZHRoPSIxMDQiIGhlaWdodD0iMzQiIHJ4PSI3IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjkiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjkwIiByPSIxMyIgZmlsbD0iIzNkNmI1ZSIvPjxjaXJjbGUgY3g9Ijc3IiBjeT0iNzgiIHI9IjYiIGZpbGw9IiMzZDZiNWUiLz48Y2lyY2xlIGN4PSIxMDMiIGN5PSI3OCIgcj0iNiIgZmlsbD0iIzNkNmI1ZSIvPjxjaXJjbGUgY3g9IjczIiBjeT0iOTIiIHI9IjUiIGZpbGw9IiMzZDZiNWUiLz48Y2lyY2xlIGN4PSIxMDciIGN5PSI5MiIgcj0iNSIgZmlsbD0iIzNkNmI1ZSIvPjwvc3ZnPg==">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjM2IiBmaWxsPSIjM2Q2YjVlIi8+PHJlY3QgeD0iNzMiIHk9IjM4IiB3aWR0aD0iMzQiIGhlaWdodD0iOTYiIHJ4PSI3IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIzOCIgeT0iNzMiIHdpZHRoPSIxMDQiIGhlaWdodD0iMzQiIHJ4PSI3IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjkiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjkwIiByPSIxMyIgZmlsbD0iIzNkNmI1ZSIvPjxjaXJjbGUgY3g9Ijc3IiBjeT0iNzgiIHI9IjYiIGZpbGw9IiMzZDZiNWUiLz48Y2lyY2xlIGN4PSIxMDMiIGN5PSI3OCIgcj0iNiIgZmlsbD0iIzNkNmI1ZSIvPjxjaXJjbGUgY3g9IjczIiBjeT0iOTIiIHI9IjUiIGZpbGw9IiMzZDZiNWUiLz48Y2lyY2xlIGN4PSIxMDciIGN5PSI5MiIgcj0iNSIgZmlsbD0iIzNkNmI1ZSIvPjwvc3ZnPg==">
+<script>
+const iconSvg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="36" fill="#3d6b5e"/><rect x="73" y="38" width="34" height="96" rx="7" fill="white" opacity=".9"/><rect x="38" y="73" width="104" height="34" rx="7" fill="white" opacity=".9"/><circle cx="90" cy="90" r="13" fill="#3d6b5e"/><circle cx="77" cy="78" r="6" fill="#3d6b5e"/><circle cx="103" cy="78" r="6" fill="#3d6b5e"/><circle cx="73" cy="92" r="5" fill="#3d6b5e"/><circle cx="107" cy="92" r="5" fill="#3d6b5e"/></svg>`;
+const iconUrl='data:image/svg+xml;base64,'+btoa(iconSvg);
+const manifest={name:'業務日報',short_name:'業務日報',description:'個人事業主 業務記録アプリ',start_url:'.',display:'standalone',background_color:'#3d6b5e',theme_color:'#3d6b5e',icons:[{src:iconUrl,sizes:'180x180',type:'image/svg+xml',purpose:'any maskable'}]};
+const blob=new Blob([JSON.stringify(manifest)],{type:'application/json'});
+const link=document.createElement('link');link.rel='manifest';link.href=URL.createObjectURL(blob);
+document.head.appendChild(link);
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&display=swap') layer(fonts);
+:root{
+  --bg:#f5f2ec;--surface:#fffdf8;--surface2:#f0ede5;
+  --accent:#3d6b5e;--accent2:#c17f3a;
+  --text:#2a2520;--text-muted:#7a726a;
+  --border:#d8d3c8;--danger:#b04040;--radius:12px;
+  --ah:#3d6b5e;--ur:#c17f3a;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:80px;}
+header{background:var(--accent);color:white;padding:14px 20px 12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(61,107,94,.3);}
+header h1{font-family:'DM Serif Display',serif;font-size:20px;}
+header p{font-size:10px;opacity:.75;margin-top:1px;font-weight:300;}
+.tabs{display:flex;background:var(--surface2);border-bottom:1px solid var(--border);position:sticky;top:58px;z-index:99;}
+.tab{flex:1;padding:10px 2px;text-align:center;font-size:11px;font-weight:500;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);background:var(--surface);}
+.view{display:none;padding:14px;}
+.view.active{display:block;}
+.card{background:var(--surface);border-radius:var(--radius);padding:16px;margin-bottom:12px;border:1px solid var(--border);}
+.card-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:12px;}
+label{display:block;font-size:12px;color:var(--text-muted);margin-bottom:4px;margin-top:12px;}
+label:first-of-type{margin-top:0;}
+input[type=date],input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-family:'Noto Sans JP',sans-serif;font-size:14px;background:var(--bg);color:var(--text);outline:none;transition:border-color .2s;-webkit-appearance:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);background:white;}
+textarea{resize:none;min-height:80px;line-height:1.6;}
+.hosp-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.hosp-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border:2px solid var(--border);border-radius:10px;background:var(--bg);cursor:pointer;transition:all .15s;-webkit-user-select:none;user-select:none;}
+.hosp-btn:active{transform:scale(.97);}
+.hosp-btn.selected-ah{border-color:var(--ah);background:#eaf2ef;}
+.hosp-btn.selected-ur{border-color:var(--ur);background:#fff3e0;}
+.hosp-short{font-size:15px;font-weight:700;color:var(--text);}
+.hosp-btn.selected-ah .hosp-short{color:var(--ah);}
+.hosp-btn.selected-ur .hosp-short{color:var(--ur);}
+.hosp-sub{font-size:10px;color:var(--text-muted);margin-top:3px;}
+.autosave-row{display:flex;align-items:center;gap:6px;margin-top:10px;min-height:18px;}
+.autosave-dot{width:7px;height:7px;border-radius:50%;background:var(--border);flex-shrink:0;transition:background .3s;}
+.autosave-dot.saved{background:#4caf50;}
+.autosave-label{font-size:11px;color:var(--text-muted);}
+.time-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.time-btn-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.time-btn{width:100%;padding:14px 8px;border:1.5px solid var(--border);border-radius:10px;font-family:'Noto Sans JP',sans-serif;font-size:22px;font-weight:700;background:var(--bg);color:var(--text-muted);text-align:center;cursor:pointer;transition:background .15s,border-color .15s;-webkit-user-select:none;user-select:none;touch-action:none;-webkit-touch-callout:none;}
+.time-btn.has-time{color:var(--accent);background:#eaf2ef;border-color:var(--accent);}
+.time-btn.pressing{background:#d4ece5;border-color:var(--accent);transform:scale(.97);}
+.time-btn.end-btn.has-time{color:white;background:var(--accent);border-color:var(--accent);}
+.time-hint{font-size:10px;color:var(--text-muted);text-align:center;}
+.break-rows{display:flex;flex-direction:column;gap:8px;}
+.break-row{display:grid;grid-template-columns:1fr 1fr 32px;gap:8px;align-items:end;}
+.break-row .sub-label{font-size:11px;color:var(--text-muted);margin-bottom:3px;margin-top:0;}
+.break-time-btn{width:100%;padding:9px 6px;border:1px solid var(--border);border-radius:8px;font-family:'Noto Sans JP',sans-serif;font-size:15px;font-weight:600;background:var(--bg);color:var(--text-muted);text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:none;}
+.break-time-btn.has-time{color:var(--accent);background:#eaf2ef;border-color:var(--accent);}
+.btn-rm{width:32px;height:40px;border:1px solid #d08080;border-radius:6px;background:none;color:var(--danger);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.btn-add-break{background:none;border:1.5px dashed var(--border);border-radius:8px;padding:8px;width:100%;font-family:'Noto Sans JP',sans-serif;font-size:12px;color:var(--text-muted);cursor:pointer;margin-top:8px;}
+.break-hint{font-size:11px;color:var(--text-muted);margin-top:6px;line-height:1.5;}
+.btn{width:100%;padding:13px;border:none;border-radius:var(--radius);font-family:'Noto Sans JP',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;}
+.btn-primary{background:var(--accent);color:white;}
+.btn-primary:active{background:#2d5247;}
+.btn-note{background:var(--surface2);border:1px solid var(--border);color:var(--text);font-size:13px;padding:10px;}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.cal-nav button{background:var(--surface);border:1px solid var(--border);border-radius:8px;width:34px;height:34px;font-size:16px;cursor:pointer;color:var(--accent);}
+.cal-nav h2{font-family:'DM Serif Display',serif;font-size:18px;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:12px;}
+.cal-weekday{text-align:center;font-size:10px;font-weight:700;color:var(--text-muted);padding:3px 0 5px;}
+.cal-weekday:nth-child(1){color:#b04040;}.cal-weekday:nth-child(7){color:#3a6cb0;}
+.cal-day{min-height:50px;border-radius:8px;border:1px solid transparent;background:var(--surface);cursor:pointer;padding:3px 4px 4px;display:flex;flex-direction:column;transition:border-color .15s;}
+.cal-day.empty{background:transparent;border:none;cursor:default;}
+.cal-day.today{border-color:var(--accent);}
+.cal-day.has-log{background:#eaf2ef;}
+.cal-day-num{font-size:11px;font-weight:600;line-height:1;margin-bottom:3px;}
+.cal-day.sun .cal-day-num{color:#b04040;}.cal-day.sat .cal-day-num{color:#3a6cb0;}
+.cal-dots{display:flex;flex-wrap:wrap;gap:2px;margin-top:auto;}
+.cal-dot{width:6px;height:6px;border-radius:50%;}
+.cal-dot.ah{background:var(--ah);}.cal-dot.ur{background:var(--ur);}
+.cal-legend{display:flex;gap:12px;margin-bottom:10px;font-size:11px;color:var(--text-muted);}
+.cal-legend-item{display:flex;align-items:center;gap:5px;}
+.day-detail{display:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;animation:slideDown .2s ease;}
+.day-detail.open{display:block;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.day-detail-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.day-detail-header h3{font-size:14px;font-weight:700;color:var(--accent);}
+.day-detail-close{background:none;border:none;font-size:18px;cursor:pointer;color:var(--text-muted);}
+.btn-add-here{width:100%;padding:10px;border:1.5px dashed var(--accent);border-radius:8px;background:none;font-family:'Noto Sans JP',sans-serif;font-size:13px;color:var(--accent);font-weight:600;cursor:pointer;margin-top:10px;}
+.log-item{background:var(--surface);border-radius:var(--radius);padding:13px 15px;margin-bottom:10px;border:1px solid var(--border);}
+.log-date{font-size:11px;color:var(--text-muted);margin-bottom:4px;}
+.log-hospital{display:inline-block;color:white;font-size:11px;padding:2px 8px;border-radius:20px;margin-bottom:5px;font-weight:500;}
+.log-hospital.ah{background:var(--ah);}.log-hospital.ur{background:var(--ur);}
+.log-time{font-size:12px;color:var(--text-muted);margin-bottom:4px;}
+.log-note{font-size:12px;color:var(--text);line-height:1.5;white-space:pre-wrap;margin-top:4px;}
+.log-actions{display:flex;gap:8px;margin-top:8px;}
+.btn-sm{flex:1;padding:7px;font-size:12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);font-family:'Noto Sans JP',sans-serif;cursor:pointer;font-weight:500;color:var(--text-muted);}
+.btn-sm.danger{color:var(--danger);border-color:#d08080;}
+.billing-badge{background:#fff8ee;border:1px solid #e8c98a;border-radius:6px;padding:7px 10px;margin-top:7px;font-size:11px;color:#7a5a20;line-height:1.7;}
+.billing-badge .bb-title{font-weight:700;color:var(--accent2);margin-bottom:2px;}
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px;text-align:center;}
+.stat-num{font-family:'DM Serif Display',serif;font-size:22px;color:var(--accent);}
+.stat-label{font-size:9px;color:var(--text-muted);margin-top:2px;}
+.export-bar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;}
+.export-bar p{font-size:12px;color:var(--text-muted);margin-bottom:8px;}
+.billing-export-bar{background:#fff8ee;border:1px solid #e8c98a;border-radius:var(--radius);padding:14px;margin-bottom:12px;}
+.billing-export-bar p{font-size:12px;color:#7a5a20;font-weight:700;margin-bottom:8px;}
+.export-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.btn-export{padding:9px;border-radius:8px;border:none;font-family:'Noto Sans JP',sans-serif;font-size:12px;font-weight:700;cursor:pointer;}
+.btn-csv{background:#2e7d32;color:white;}.btn-pdf{background:var(--accent2);color:white;}
+.settings-hosp{margin-bottom:18px;}
+.settings-hosp h3{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em;}
+.setting-row{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:center;margin-bottom:10px;}
+.setting-row label{font-size:13px;color:var(--text);margin:0;}
+.setting-row input{padding:8px 10px;font-size:13px;}
+.btn-save-settings{background:var(--accent);color:white;border:none;border-radius:8px;padding:11px 20px;font-family:'Noto Sans JP',sans-serif;font-size:13px;font-weight:700;cursor:pointer;width:100%;margin-top:4px;}
+.divider{border:none;border-top:1px solid var(--border);margin:14px 0;}
+.rule-box{background:var(--surface2);border-radius:8px;padding:12px;font-size:11px;color:var(--text-muted);line-height:1.9;}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;align-items:flex-end;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--surface);border-radius:20px 20px 0 0;width:100%;max-width:480px;padding:20px 18px 40px;max-height:92vh;overflow-y:auto;animation:slideUp .25s cubic-bezier(.34,1.56,.64,1);}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.modal-header h3{font-size:16px;font-weight:700;color:var(--accent);}
+.modal-close{background:var(--surface2);border:none;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;}
+.tp-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;align-items:flex-end;justify-content:center;}
+.tp-overlay.open{display:flex;}
+.tp-sheet{background:var(--surface);border-radius:20px 20px 0 0;width:100%;max-width:380px;padding:20px 20px 40px;animation:slideUp .22s ease;}
+.tp-title{font-size:14px;font-weight:700;color:var(--accent);text-align:center;margin-bottom:18px;}
+.tp-selectors{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:24px;}
+.tp-col{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.tp-label{font-size:11px;color:var(--text-muted);margin-bottom:4px;}
+.tp-sel{font-size:28px;font-weight:700;font-family:'DM Serif Display',serif;color:var(--accent);border:2px solid var(--accent);border-radius:10px;padding:10px 18px;background:var(--bg);cursor:pointer;min-width:70px;text-align:center;-webkit-appearance:none;appearance:none;outline:none;}
+.tp-colon{font-size:28px;font-weight:700;color:var(--text-muted);padding-top:20px;}
+.tp-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.tp-cancel{padding:12px;border:1.5px solid var(--border);border-radius:10px;background:none;font-family:'Noto Sans JP',sans-serif;font-size:14px;color:var(--text-muted);cursor:pointer;}
+.tp-ok{padding:12px;border:none;border-radius:10px;background:var(--accent);font-family:'Noto Sans JP',sans-serif;font-size:14px;font-weight:700;color:white;cursor:pointer;}
+.empty{text-align:center;padding:36px 20px;color:var(--text-muted);font-size:13px;line-height:1.8;}
+.empty .icon{font-size:32px;margin-bottom:8px;}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--accent);color:white;padding:11px 22px;border-radius:100px;font-size:13px;font-weight:500;z-index:999;transition:transform .3s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;box-shadow:0 4px 20px rgba(61,107,94,.4);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<header>
+  <h1>🐾 業務日報</h1>
+  <p>個人事業主 業務記録アプリ</p>
+</header>
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('form')">📝 記録</div>
+  <div class="tab" onclick="switchTab('calendar')">📅 Calendar</div>
+  <div class="tab" onclick="switchTab('history')">📋 履歴</div>
+  <div class="tab" onclick="switchTab('settings')">⚙️ 設定</div>
+</div>
+
+<!-- 記録タブ -->
+
+<div id="view-form" class="view active">
+  <div class="card">
+    <div class="card-title">📅 基本情報</div>
+    <label>日付</label>
+    <input type="date" id="date">
+    <label>勤務先病院</label>
+    <div class="hosp-row">
+      <div class="hosp-btn" id="hosp-ah" onclick="selectHospByKey('main','ah')">
+        <span class="hosp-short" id="hosp-ah-label">病院A</span>
+        <span class="hosp-sub" id="hosp-ah-sub"></span>
+      </div>
+      <div class="hosp-btn" id="hosp-ur" onclick="selectHospByKey('main','ur')">
+        <span class="hosp-short" id="hosp-ur-label">病院B</span>
+        <span class="hosp-sub" id="hosp-ur-sub"></span>
+      </div>
+    </div>
+    <input type="hidden" id="hospital">
+    <div class="time-row">
+      <div>
+        <label>始業時間</label>
+        <div class="time-btn-wrap">
+          <div class="time-btn" id="btn-start" data-target="val-start">—</div>
+          <span class="time-hint">タップ：現在時刻　長押し：選択</span>
+        </div>
+      </div>
+      <div>
+        <label>終業時間</label>
+        <div class="time-btn-wrap">
+          <div class="time-btn end-btn" id="btn-end" data-target="val-end">—</div>
+          <span class="time-hint">タップ：現在時刻　長押し：選択</span>
+        </div>
+      </div>
+    </div>
+    <div class="autosave-row">
+      <div class="autosave-dot" id="autosave-dot"></div>
+      <span class="autosave-label" id="autosave-label">病院を選択してください</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">☕ 休憩時間</div>
+    <div class="break-rows" id="break-rows-main"></div>
+    <button class="btn-add-break" onclick="addBreakRow('main')">＋ 休憩を追加</button>
+    <p class="break-hint">※ 未入力の場合は設定の規定時間を採用。開始・終了いずれかのみの場合は設定時刻で補完します</p>
+  </div>
+  <div class="card">
+    <div class="card-title">📝 備考（任意）</div>
+    <textarea id="note" placeholder="症例メモ、特記事項など..."></textarea>
+    <button class="btn btn-note" style="margin-top:10px" onclick="saveNote()">📝 備考を保存</button>
+  </div>
+</div>
+
+<!-- カレンダータブ -->
+
+<div id="view-calendar" class="view">
+  <div class="cal-nav">
+    <button onclick="changeMonth(-1)">‹</button>
+    <h2 id="cal-title"></h2>
+    <button onclick="changeMonth(1)">›</button>
+  </div>
+  <div class="cal-legend">
+    <div class="cal-legend-item"><div class="cal-dot ah"></div><span id="cal-legend-ah">病院A</span></div>
+    <div class="cal-legend-item"><div class="cal-dot ur"></div><span id="cal-legend-ur">病院B</span></div>
+  </div>
+  <div class="cal-grid" id="cal-grid"></div>
+  <div class="day-detail" id="day-detail">
+    <div class="day-detail-header">
+      <h3 id="day-detail-title"></h3>
+      <button class="day-detail-close" onclick="closeDayDetail()">✕</button>
+    </div>
+    <div id="day-detail-logs"></div>
+    <button class="btn-add-here" onclick="openModalForDate()">＋ この日に記録を追加</button>
+  </div>
+</div>
+
+<!-- 履歴タブ -->
+
+<div id="view-history" class="view">
+  <div id="stats-row" class="stats-row"></div>
+  <div class="billing-export-bar">
+    <p>💴 請求者明細の出力</p>
+    <div class="export-btns">
+      <button class="btn-export btn-csv" onclick="exportBillingCSV()">📋 明細コピー</button>
+      <button class="btn-export btn-pdf" onclick="exportBillingPDF()">📄 明細PDF</button>
+    </div>
+  </div>
+  <div class="export-bar">
+    <p>業務日報の出力（全記録）</p>
+    <div class="export-btns">
+      <button class="btn-export btn-csv" onclick="exportCSV()">📋 日報コピー</button>
+      <button class="btn-export btn-pdf" onclick="exportPDF()">📄 日報PDF</button>
+    </div>
+  </div>
+  <div id="log-list"></div>
+</div>
+
+<!-- 設定タブ -->
+
+<div id="view-settings" class="view">
+  <div class="card">
+    <div class="card-title">🏥 病院設定</div>
+    <div class="settings-hosp">
+      <h3 id="s-ah-title">病院A</h3>
+      <div class="setting-row"><label>病院名</label><input type="text" id="s-ah-name" placeholder="病院名を入力"></div>
+      <div class="setting-row"><label>定時始業</label><input type="time" id="s-ah-start"></div>
+      <div class="setting-row"><label>定時終業</label><input type="time" id="s-ah-end"></div>
+      <div class="setting-row"><label>規定休憩（分）</label><input type="number" id="s-ah-break" min="0"></div>
+      <div class="setting-row"><label>休憩開始（デフォルト）</label><input type="time" id="s-ah-break-start" oninput="calcBreakMins('ah')"></div>
+      <div class="setting-row"><label>休憩終了（デフォルト）</label><input type="time" id="s-ah-break-end" oninput="calcBreakMins('ah')"></div>
+      <div id="s-ah-break-calc" style="font-size:11px;color:var(--accent);min-height:16px;margin-top:4px;"></div>
+    </div>
+    <hr class="divider">
+    <div class="settings-hosp">
+      <h3 id="s-ur-title">病院B</h3>
+      <div class="setting-row"><label>病院名</label><input type="text" id="s-ur-name" placeholder="病院名を入力"></div>
+      <div class="setting-row"><label>定時始業</label><input type="time" id="s-ur-start"></div>
+      <div class="setting-row"><label>定時終業</label><input type="time" id="s-ur-end"></div>
+      <div class="setting-row"><label>規定休憩（分）</label><input type="number" id="s-ur-break" min="0"></div>
+      <div class="setting-row"><label>休憩開始（デフォルト）</label><input type="time" id="s-ur-break-start" oninput="calcBreakMins('ur')"></div>
+      <div class="setting-row"><label>休憩終了（デフォルト）</label><input type="time" id="s-ur-break-end" oninput="calcBreakMins('ur')"></div>
+      <div id="s-ur-break-calc" style="font-size:11px;color:var(--accent);min-height:16px;margin-top:4px;"></div>
+    </div>
+    <button class="btn-save-settings" onclick="saveSettings()">設定を保存</button>
+  </div>
+  <div class="card">
+    <div class="card-title">ℹ️ 請求明細のルール</div>
+    <div class="rule-box">
+      始業：入力時刻を切り捨て（floor）で1時間単位<br>
+      終業：定時を1時間以上超えた場合のみ超過分を1時間単位で記録<br>
+      休憩：未入力→規定時間　開始のみ→開始〜設定終業　終了のみ→設定始業〜終了
+    </div>
+  </div>
+</div>
+
+<!-- 記録追加モーダル -->
+
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalIfBg(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-title">記録を追加</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div class="card-title">📅 基本情報</div>
+      <label>日付</label><input type="date" id="m-date">
+      <label>勤務先病院</label>
+      <div class="hosp-row">
+        <div class="hosp-btn" id="m-hosp-ah" onclick="selectHospByKey('modal','ah')">
+          <span class="hosp-short" id="m-hosp-ah-label">病院A</span><span class="hosp-sub" id="m-hosp-ah-sub"></span>
+        </div>
+        <div class="hosp-btn" id="m-hosp-ur" onclick="selectHospByKey('modal','ur')">
+          <span class="hosp-short" id="m-hosp-ur-label">病院B</span><span class="hosp-sub" id="m-hosp-ur-sub"></span>
+        </div>
+      </div>
+      <input type="hidden" id="m-hospital">
+      <div class="time-row">
+        <div>
+          <label>始業時間</label>
+          <div class="time-btn-wrap">
+            <div class="time-btn" id="btn-m-start" data-target="val-m-start">—</div>
+            <span class="time-hint">タップ：現在時刻　長押し：選択</span>
+          </div>
+        </div>
+        <div>
+          <label>終業時間</label>
+          <div class="time-btn-wrap">
+            <div class="time-btn end-btn" id="btn-m-end" data-target="val-m-end">—</div>
+            <span class="time-hint">タップ：現在時刻　長押し：選択</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div class="card-title">☕ 休憩時間</div>
+      <div class="break-rows" id="break-rows-modal"></div>
+      <button class="btn-add-break" onclick="addBreakRow('modal')">＋ 休憩を追加</button>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div class="card-title">📝 備考</div>
+      <textarea id="m-note" placeholder="症例メモ、特記事項など..."></textarea>
+    </div>
+    <button class="btn btn-primary" onclick="saveLog('modal')">保存する</button>
+  </div>
+</div>
+
+<!-- カスタム時刻ピッカー -->
+
+<div class="tp-overlay" id="tp-overlay">
+  <div class="tp-sheet">
+    <div class="tp-title" id="tp-title">時刻を選択</div>
+    <div class="tp-selectors">
+      <div class="tp-col"><div class="tp-label">時</div><select class="tp-sel" id="tp-hour"></select></div>
+      <div class="tp-colon">:</div>
+      <div class="tp-col"><div class="tp-label">分</div><select class="tp-sel" id="tp-min"></select></div>
+    </div>
+    <div class="tp-btns">
+      <button class="tp-cancel" onclick="closeTimePicker()">キャンセル</button>
+      <button class="tp-ok" onclick="confirmTimePicker()">決定</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div style="display:none">
+  <span id="val-start"></span><span id="val-end"></span>
+  <span id="val-m-start"></span><span id="val-m-end"></span>
+</div>
+
+<script>
+// ─── Storage ──────────────────────────────────────────────────────
+const SK='vet_logs_v5', SK_SET='vet_settings_v1';
+
+function loadLogs(){
+  try{ return JSON.parse(localStorage.getItem(SK)||'[]'); }
+  catch(e){ return []; }
+}
+function saveLogs(){
+  try{ localStorage.setItem(SK,JSON.stringify(logs)); }
+  catch(e){ console.warn('localStorage write failed',e); }
+}
+function loadSettings(){
+  try{ return JSON.parse(localStorage.getItem(SK_SET)||'null'); }
+  catch(e){ return null; }
+}
+function saveSettingsStore(){
+  try{ localStorage.setItem(SK_SET,JSON.stringify(settings)); }
+  catch(e){ console.warn('localStorage write failed',e); }
+}
+
+let logs = loadLogs();
+
+const DEFAULT_SETTINGS={
+  ah:{name:'病院A',start:'09:00',end:'18:00',breakMin:60,breakStart:'12:00',breakEnd:'13:00'},
+  ur:{name:'病院B',start:'09:00',end:'19:00',breakMin:120,breakStart:'12:00',breakEnd:'14:00'}
+};
+let settings = loadSettings() || JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+// 既存設定の補完
+if(!settings.ah.name)       settings.ah.name='病院A';
+if(!settings.ur.name)       settings.ur.name='病院B';
+if(!settings.ah.breakStart) settings.ah.breakStart='12:00';
+if(!settings.ah.breakEnd)   settings.ah.breakEnd='13:00';
+if(!settings.ur.breakStart) settings.ur.breakStart='12:00';
+if(!settings.ur.breakEnd)   settings.ur.breakEnd='14:00';
+
+let calYear=new Date().getFullYear(), calMonth=new Date().getMonth(), selectedDate=null;
+
+// ─── Settings UI ──────────────────────────────────────────────────
+function loadSettingsUI(){
+  document.getElementById('s-ah-name').value=settings.ah.name||'病院A';
+  document.getElementById('s-ah-start').value=settings.ah.start;
+  document.getElementById('s-ah-end').value=settings.ah.end;
+  document.getElementById('s-ah-break').value=settings.ah.breakMin;
+  document.getElementById('s-ah-break-start').value=settings.ah.breakStart;
+  document.getElementById('s-ah-break-end').value=settings.ah.breakEnd;
+  document.getElementById('s-ur-name').value=settings.ur.name||'病院B';
+  document.getElementById('s-ur-start').value=settings.ur.start;
+  document.getElementById('s-ur-end').value=settings.ur.end;
+  document.getElementById('s-ur-break').value=settings.ur.breakMin;
+  document.getElementById('s-ur-break-start').value=settings.ur.breakStart;
+  document.getElementById('s-ur-break-end').value=settings.ur.breakEnd;
+  updateHospLabels();
+}
+function updateHospLabels(){
+  const ahName=settings.ah.name||'病院A';
+  const urName=settings.ur.name||'病院B';
+  document.getElementById('hosp-ah-label').textContent=ahName;
+  document.getElementById('hosp-ur-label').textContent=urName;
+  document.getElementById('m-hosp-ah-label').textContent=ahName;
+  document.getElementById('m-hosp-ur-label').textContent=urName;
+  document.getElementById('s-ah-title').textContent=ahName;
+  document.getElementById('s-ur-title').textContent=urName;
+  document.getElementById('cal-legend-ah').textContent=ahName;
+  document.getElementById('cal-legend-ur').textContent=urName;
+}
+function saveSettings(){
+  settings.ah.name=document.getElementById('s-ah-name').value.trim()||'病院A';
+  settings.ah.start=document.getElementById('s-ah-start').value||'09:00';
+  settings.ah.end=document.getElementById('s-ah-end').value||'18:00';
+  settings.ah.breakMin=parseInt(document.getElementById('s-ah-break').value)||60;
+  settings.ah.breakStart=document.getElementById('s-ah-break-start').value||'12:00';
+  settings.ah.breakEnd=document.getElementById('s-ah-break-end').value||'13:00';
+  settings.ur.name=document.getElementById('s-ur-name').value.trim()||'病院B';
+  settings.ur.start=document.getElementById('s-ur-start').value||'09:00';
+  settings.ur.end=document.getElementById('s-ur-end').value||'19:00';
+  settings.ur.breakMin=parseInt(document.getElementById('s-ur-break').value)||120;
+  settings.ur.breakStart=document.getElementById('s-ur-break-start').value||'12:00';
+  settings.ur.breakEnd=document.getElementById('s-ur-break-end').value||'14:00';
+  saveSettingsStore();
+  updateHospLabels();
+  showToast('✅ 設定を保存しました');
+}
+function calcBreakMins(key){
+  const s=document.getElementById('s-'+key+'-break-start').value;
+  const e=document.getElementById('s-'+key+'-break-end').value;
+  const el=document.getElementById('s-'+key+'-break-calc');
+  if(s&&e){
+    const d=diffMins(s,e);
+    if(d&&d>0){
+      document.getElementById('s-'+key+'-break').value=d;
+      el.textContent='☕ '+s+' 〜 '+e+' ＝ '+d+' 分';
+    } else {
+      el.textContent='⚠️ 終了が開始より前です';
+    }
+  } else {
+    el.textContent='';
+  }
+}
+
+function getHospConfig(h){
+  if(h===settings.ah.name) return settings.ah;
+  if(h===settings.ur.name) return settings.ur;
+  // 旧データとの互換（病院名変更前のログも参照できるようキーでも照合）
+  if(h==='ah') return settings.ah;
+  if(h==='ur') return settings.ur;
+  return null;
+}
+function getHospKey(h){
+  if(h===settings.ah.name) return 'ah';
+  if(h===settings.ur.name) return 'ur';
+  return null;
+}
+
+// ─── Hospital select ──────────────────────────────────────────────
+function selectHospByKey(ctx,key){
+  const val=settings[key].name;
+  selectHosp(ctx,val);
+}
+function selectHosp(ctx,val){
+  const isM=ctx==='modal';
+  document.getElementById(isM?'m-hospital':'hospital').value=val;
+  const ahId=isM?'m-hosp-ah':'hosp-ah', urId=isM?'m-hosp-ur':'hosp-ur';
+  const isAH=val===settings.ah.name;
+  document.getElementById(ahId).className='hosp-btn'+(isAH?' selected-ah':'');
+  document.getElementById(urId).className='hosp-btn'+(!isAH?' selected-ur':'');
+  if(!isM) updateAutosaveStatus();
+}
+
+// ─── Autosave indicator ───────────────────────────────────────────
+function updateAutosaveStatus(){
+  const dot=document.getElementById('autosave-dot'), lbl=document.getElementById('autosave-label');
+  const hosp=document.getElementById('hospital').value;
+  const start=getTimeBtnValue('btn-start'), end=getTimeBtnValue('btn-end');
+  if(!hosp){dot.className='autosave-dot';lbl.textContent='病院を選択してください';return;}
+  const existing=logs.find(l=>l.date===document.getElementById('date').value&&l.hospital===hosp);
+  if(existing){
+    dot.className='autosave-dot saved';
+    lbl.textContent=end?'終業確定・休憩補完済み':start?'始業記録中…':'記録あり';
+  } else {
+    dot.className='autosave-dot';
+    lbl.textContent='時刻ボタンで自動保存されます';
+  }
+}
+
+// ─── Time helpers ─────────────────────────────────────────────────
+function todayStr(){return new Date().toISOString().slice(0,10);}
+function toMins(t){if(!t)return null;const[h,m]=t.split(':').map(Number);return h*60+m;}
+function fromMins(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');}
+function diffMins(s,e){const a=toMins(s),b=toMins(e);return(a!=null&&b!=null&&b>a)?b-a:null;}
+function nowHHMM(){const n=new Date();return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');}
+
+// ─── Break resolution ─────────────────────────────────────────────
+function resolveBreaks(rawBreaks,cfg){
+  if(!rawBreaks||!rawBreaks.length) return [{resolvedMins:cfg.breakMin}];
+  return rawBreaks.map(b=>{
+    if(b.resolvedMins) return b;
+    const s=b.start,e=b.end;
+    if(s&&e)  return {start:s,end:e};
+    if(s&&!e) return {start:s,end:cfg.breakEnd||cfg.end};
+    if(!s&&e) return {start:cfg.breakStart||cfg.start,end:e};
+    return {resolvedMins:cfg.breakMin};
+  });
+}
+function resolveBreakMins(log,cfg){
+  const breaks=log.breaks||[];
+  if(!breaks.length) return cfg.breakMin;
+  let total=0;
+  breaks.forEach(b=>{
+    if(b.resolvedMins){total+=b.resolvedMins;return;}
+    const d=diffMins(b.start,b.end);
+    if(d&&d>0) total+=d;
+  });
+  return total>0?total:cfg.breakMin;
+}
+
+// ─── Merge & persist ──────────────────────────────────────────────
+function mergeAndSave(dateVal,hospVal,fields){
+  const existing=logs.find(l=>l.date===dateVal&&l.hospital===hospVal);
+  const cfg=getHospConfig(hospVal);
+  const isEndSave=!!fields.end;
+  if(existing){
+    if(fields.start!==undefined&&fields.start!=='') existing.start=fields.start;
+    if(fields.end!==undefined&&fields.end!=='')     existing.end=fields.end;
+    if(fields.breaks!==undefined)                   existing.breaks=fields.breaks;
+    if(fields.note!==undefined&&fields.note!=='')   existing.note=fields.note;
+    if(isEndSave&&cfg) existing.breaks=resolveBreaks(existing.breaks||[],cfg);
+  } else {
+    const newLog={id:Date.now(),date:dateVal,hospital:hospVal,
+      start:fields.start||'',end:fields.end||'',
+      breaks:fields.breaks||[],tasks:[],note:fields.note||''};
+    if(isEndSave&&cfg) newLog.breaks=resolveBreaks(newLog.breaks,cfg);
+    logs.unshift(newLog);
+  }
+  logs.sort((a,b)=>b.date.localeCompare(a.date));
+  saveLogs();
+  updateAutosaveStatus();
+}
+
+function autoSave(fields){
+  const dateVal=document.getElementById('date').value;
+  const hospVal=document.getElementById('hospital').value;
+  if(!dateVal||!hospVal) return false;
+  mergeAndSave(dateVal,hospVal,fields);
+  return true;
+}
+
+// ─── Time picker state ────────────────────────────────────────────
+let tpTargetBtnId=null, breakPickerTarget=null, breakPickerCtx='main';
+
+function openTimePicker(btnId,label){
+  tpTargetBtnId=btnId;
+  document.getElementById('tp-title').textContent=label+' を選択';
+  const valEl=document.getElementById(document.getElementById(btnId).dataset.target);
+  const cur=valEl?valEl.textContent:'';
+  const now=new Date();
+  let h=now.getHours(),m=now.getMinutes();
+  if(cur&&cur!=='—'&&cur.includes(':')){const p=cur.split(':');h=parseInt(p[0]);m=parseInt(p[1]);}
+  const hs=document.getElementById('tp-hour'),ms=document.getElementById('tp-min');
+  hs.innerHTML='';for(let i=0;i<24;i++){const o=document.createElement('option');o.value=i;o.textContent=String(i).padStart(2,'0');if(i===h)o.selected=true;hs.appendChild(o);}
+  ms.innerHTML='';for(let i=0;i<60;i++){const o=document.createElement('option');o.value=i;o.textContent=String(i).padStart(2,'0');if(i===m)o.selected=true;ms.appendChild(o);}
+  document.getElementById('tp-overlay').classList.add('open');
+}
+function openBreakPickerCtx(el,label,ctx){
+  breakPickerCtx=ctx; breakPickerTarget=el; tpTargetBtnId='__break__';
+  document.getElementById('tp-title').textContent=label+' を選択';
+  const cur=el.dataset.val,now=new Date();
+  let h=now.getHours(),m=now.getMinutes();
+  if(cur&&cur.includes(':')){const p=cur.split(':');h=parseInt(p[0]);m=parseInt(p[1]);}
+  const hs=document.getElementById('tp-hour'),ms=document.getElementById('tp-min');
+  hs.innerHTML='';for(let i=0;i<24;i++){const o=document.createElement('option');o.value=i;o.textContent=String(i).padStart(2,'0');if(i===h)o.selected=true;hs.appendChild(o);}
+  ms.innerHTML='';for(let i=0;i<60;i++){const o=document.createElement('option');o.value=i;o.textContent=String(i).padStart(2,'0');if(i===m)o.selected=true;ms.appendChild(o);}
+  document.getElementById('tp-overlay').classList.add('open');
+}
+function confirmTimePicker(){
+  const h=String(document.getElementById('tp-hour').value).padStart(2,'0');
+  const m=String(document.getElementById('tp-min').value).padStart(2,'0');
+  const val=h+':'+m;
+  if(tpTargetBtnId==='__break__'&&breakPickerTarget){
+    breakPickerTarget.textContent=val;
+    breakPickerTarget.dataset.val=val;
+    breakPickerTarget.classList.add('has-time');
+    breakPickerTarget=null;
+    if(breakPickerCtx==='main'){
+      const breaks=getBreaks('main');
+      const ok=autoSave({breaks});
+      if(ok) showToast('☕ 休憩時刻を保存しました');
+    }
+  } else if(tpTargetBtnId){
+    setTimeBtn(tpTargetBtnId,val);
+    afterTimeBtnSet(tpTargetBtnId,val);
+  }
+  closeTimePicker();
+}
+function closeTimePicker(){document.getElementById('tp-overlay').classList.remove('open');tpTargetBtnId=null;}
+
+// ─── Time button setup ────────────────────────────────────────────
+function setTimeBtn(btnId,val){
+  const btn=document.getElementById(btnId);
+  btn.textContent=val; btn.classList.add('has-time');
+  document.getElementById(btn.dataset.target).textContent=val;
+}
+function getTimeBtnValue(btnId){
+  const btn=document.getElementById(btnId);
+  if(!btn) return '';
+  const valEl=document.getElementById(btn.dataset.target);
+  return valEl?valEl.textContent:'';
+}
+
+function afterTimeBtnSet(btnId,val){
+  if(btnId==='btn-start'){
+    const hosp=document.getElementById('hospital').value;
+    const dateVal=document.getElementById('date').value;
+    const existing=hosp&&logs.find(l=>l.date===dateVal&&l.hospital===hosp);
+    const isOverwrite=existing&&existing.start;
+    if(isOverwrite&&!confirm(`始業時刻 ${existing.start} を ${val} に上書きしますか？`)) return;
+    const ok=autoSave({start:val});
+    if(ok) showToast(isOverwrite?'⏱ 始業を '+val+' に上書きしました':'⏱ 始業 '+val+' を記録しました');
+    else   showToast('⚠️ 病院を選択してから記録してください');
+  } else if(btnId==='btn-end'){
+    const hosp=document.getElementById('hospital').value;
+    const dateVal=document.getElementById('date').value;
+    const existing=hosp&&logs.find(l=>l.date===dateVal&&l.hospital===hosp);
+    const isOverwrite=existing&&existing.end;
+    if(isOverwrite&&!confirm(`終業時刻 ${existing.end} を ${val} に上書きしますか？`)) return;
+    const breaks=getBreaks('main');
+    const ok=autoSave({end:val,breaks});
+    if(ok) showToast(isOverwrite?'🏁 終業を '+val+' に上書きしました':'🏁 終業 '+val+' を記録・休憩補完しました');
+    else   showToast('⚠️ 病院を選択してから記録してください');
+  }
+}
+
+const LONG_MS=600;
+const btnMeta={'btn-start':{label:'始業時間'},'btn-end':{label:'終業時間'},'btn-m-start':{label:'始業時間'},'btn-m-end':{label:'終業時間'}};
+
+function setupTimeBtn(btnId){
+  const btn=document.getElementById(btnId);
+  if(!btn) return;
+  let timer=null,didLong=false,startX=0,startY=0;
+  btn.addEventListener('touchstart',e=>{
+    e.preventDefault(); didLong=false;
+    startX=e.touches[0].clientX; startY=e.touches[0].clientY;
+    btn.classList.add('pressing');
+    timer=setTimeout(()=>{didLong=true;btn.classList.remove('pressing');openTimePicker(btnId,btnMeta[btnId].label);},LONG_MS);
+  },{passive:false});
+  btn.addEventListener('touchmove',e=>{
+    const dx=Math.abs(e.touches[0].clientX-startX),dy=Math.abs(e.touches[0].clientY-startY);
+    if(dx>8||dy>8){clearTimeout(timer);btn.classList.remove('pressing');}
+  },{passive:true});
+  btn.addEventListener('touchend',e=>{
+    e.preventDefault(); clearTimeout(timer); btn.classList.remove('pressing');
+    if(!didLong){const t=nowHHMM();setTimeBtn(btnId,t);afterTimeBtnSet(btnId,t);}
+  },{passive:false});
+  btn.addEventListener('mousedown',()=>{
+    didLong=false; btn.classList.add('pressing');
+    timer=setTimeout(()=>{didLong=true;btn.classList.remove('pressing');openTimePicker(btnId,btnMeta[btnId].label);},LONG_MS);
+  });
+  btn.addEventListener('mouseup',()=>{
+    clearTimeout(timer); btn.classList.remove('pressing');
+    if(!didLong){const t=nowHHMM();setTimeBtn(btnId,t);afterTimeBtnSet(btnId,t);}
+  });
+  btn.addEventListener('mouseleave',()=>{clearTimeout(timer);btn.classList.remove('pressing');});
+}
+
+// ─── Break rows ───────────────────────────────────────────────────
+function addBreakRow(ctx){
+  const container=document.getElementById('break-rows-'+ctx);
+  const div=document.createElement('div'); div.className='break-row';
+  div.innerHTML=`
+    <div><label class="sub-label">休憩開始</label>
+      <div class="break-time-btn" data-val="" onclick="openBreakPickerCtx(this,'休憩開始','${ctx}')">—</div></div>
+    <div><label class="sub-label">休憩終了</label>
+      <div class="break-time-btn" data-val="" onclick="openBreakPickerCtx(this,'休憩終了','${ctx}')">—</div></div>
+    <button class="btn-rm" onclick="removeBreakRow(this,'${ctx}')">×</button>`;
+  container.appendChild(div);
+}
+function removeBreakRow(btn,ctx){
+  btn.closest('.break-row').remove();
+  if(ctx==='main'){const breaks=getBreaks('main');autoSave({breaks});}
+}
+function getBreaks(ctx){
+  const rows=document.getElementById('break-rows-'+ctx).querySelectorAll('.break-row');
+  return [...rows].map(r=>{
+    const btns=r.querySelectorAll('.break-time-btn');
+    return {start:btns[0].dataset.val||'',end:btns[1].dataset.val||''};
+  }).filter(b=>b.start||b.end);
+}
+function clearBreakRows(ctx){document.getElementById('break-rows-'+ctx).innerHTML='';}
+
+// ─── Save (note & modal) ──────────────────────────────────────────
+function saveNote(){
+  const noteVal=document.getElementById('note').value.trim();
+  if(!noteVal){showToast('⚠️ 備考が空です');return;}
+  const ok=autoSave({note:noteVal});
+  if(ok) showToast('📝 備考を保存しました');
+  else   showToast('⚠️ 病院を選択してください');
+}
+function saveLog(ctx){
+  const isM=ctx==='modal';
+  const dateVal=document.getElementById(isM?'m-date':'date').value;
+  const hospVal=document.getElementById(isM?'m-hospital':'hospital').value;
+  const startVal=getTimeBtnValue(isM?'btn-m-start':'btn-start');
+  const endVal=getTimeBtnValue(isM?'btn-m-end':'btn-end');
+  const noteVal=document.getElementById(isM?'m-note':'note').value.trim();
+  const breaks=getBreaks(ctx);
+  if(!dateVal||!hospVal){showToast('⚠️ 日付と病院を入力してください');return;}
+  const existing=logs.find(l=>l.date===dateVal&&l.hospital===hospVal);
+  const cfg=getHospConfig(hospVal);
+  const resolvedBreaks=endVal&&cfg?resolveBreaks(breaks.length?breaks:(existing?.breaks||[]),cfg):breaks;
+  if(existing){
+    if(startVal) existing.start=startVal;
+    if(endVal)   existing.end=endVal;
+    if(breaks.length||endVal) existing.breaks=resolvedBreaks;
+    if(noteVal)  existing.note=noteVal;
+    showToast('🔄 記録を更新しました');
+  } else {
+    logs.unshift({id:Date.now(),date:dateVal,hospital:hospVal,start:startVal,end:endVal,breaks:resolvedBreaks,tasks:[],note:noteVal});
+    showToast('✅ 保存しました');
+  }
+  logs.sort((a,b)=>b.date.localeCompare(a.date));
+  saveLogs();
+  if(isM){closeModal();renderCalendar();if(selectedDate)openDayDetail(selectedDate);}
+  updateAutosaveStatus();
+}
+function deleteLog(id){
+  if(!confirm('この記録を削除しますか？'))return;
+  logs=logs.filter(l=>l.id!==id);
+  saveLogs();
+  renderHistory();renderCalendar();
+  if(selectedDate)openDayDetail(selectedDate);
+  updateAutosaveStatus();
+}
+
+// ─── Display helpers ──────────────────────────────────────────────
+function formatDate(d){const[y,mo,day]=d.split('-'),wd=['日','月','火','水','木','金','土'][new Date(d).getDay()];return`${y}年${mo}月${day}日（${wd}）`;}
+function hospClass(h){return h===settings.ah.name?'ah':h===settings.ur.name?'ur':'';}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function formatBreaks(breaks){
+  if(!breaks||!breaks.length) return '—';
+  return breaks.map(b=>{
+    if(b.resolvedMins) return`規定 ${b.resolvedMins}分`;
+    return`${b.start||'?'}〜${b.end||'?'}`;
+  }).join(', ');
+}
+function calcBilling(log){
+  const cfg=getHospConfig(log.hospital); if(!cfg)return null;
+  const aS=toMins(log.start),aE=toMins(log.end); if(aS==null||aE==null)return null;
+  const bS=Math.floor(aS/60)*60, sE=toMins(cfg.end);
+  const bE=(aE-sE>=60)?Math.floor(aE/60)*60:sE;
+  const bBrk=resolveBreakMins(log,cfg);
+  const wm=(bE-bS)-bBrk;
+  return{billingStart:fromMins(bS),billingEnd:fromMins(bE),billingBreak:bBrk,workMins:wm,workHours:(wm/60).toFixed(2)};
+}
+function renderLogItem(l,compact){
+  const billing=calcBilling(l);
+  const cfg=getHospConfig(l.hospital);
+  const actualMins=diffMins(l.start,l.end);
+  let timeLine=`${l.start||'—'} 〜 ${l.end||'—'}`;
+  if(actualMins) timeLine+=` （実働 ${(actualMins/60).toFixed(1)}h）`;
+  const resolvedBrk=cfg?resolveBreakMins(l,cfg):null;
+  const rawBreaks=l.breaks||[];
+  let breakLine='';
+  if(rawBreaks.length){breakLine=`<div class="log-time">☕ ${formatBreaks(rawBreaks)} → 計 ${resolvedBrk}分</div>`;}
+  else if(resolvedBrk){breakLine=`<div class="log-time">☕ 規定休憩 ${resolvedBrk}分</div>`;}
+  let billingHtml=billing?`<div class="billing-badge"><div class="bb-title">💴 請求明細（概算）</div>始業 ${billing.billingStart} 〜 終業 ${billing.billingEnd}　休憩 ${billing.billingBreak}分<br>請求労働時間：<strong>${billing.workHours}時間</strong></div>`:'';
+  return`<div class="log-item">
+    ${!compact?`<div class="log-date">${formatDate(l.date)}</div>`:''}
+    <span class="log-hospital ${hospClass(l.hospital)}">${esc(l.hospital)}</span>
+    <div class="log-time">⏱ ${timeLine}</div>${breakLine}
+    ${l.note?`<div class="log-note">${esc(l.note)}</div>`:''}
+    ${billingHtml}
+    <div class="log-actions"><button class="btn-sm danger" onclick="deleteLog(${l.id})">🗑 削除</button></div>
+  </div>`;
+}
+
+// ─── Tabs ─────────────────────────────────────────────────────────
+function switchTab(tab){
+  const tabs=['form','calendar','history','settings'];
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',tabs[i]===tab));
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+tab).classList.add('active');
+  if(tab==='history') renderHistory();
+  if(tab==='calendar') renderCalendar();
+}
+
+// ─── Calendar ─────────────────────────────────────────────────────
+function changeMonth(d){
+  calMonth+=d;
+  if(calMonth>11){calMonth=0;calYear++;}
+  if(calMonth<0){calMonth=11;calYear--;}
+  selectedDate=null; document.getElementById('day-detail').classList.remove('open');
+  renderCalendar();
+}
+function renderCalendar(){
+  document.getElementById('cal-title').textContent=`${calYear}年 ${calMonth+1}月`;
+  const grid=document.getElementById('cal-grid'); grid.innerHTML='';
+  ['日','月','火','水','木','金','土'].forEach(d=>{const e=document.createElement('div');e.className='cal-weekday';e.textContent=d;grid.appendChild(e);});
+  const firstDay=new Date(calYear,calMonth,1).getDay(),dim=new Date(calYear,calMonth+1,0).getDate(),ts=todayStr();
+  const logMap={};logs.forEach(l=>{if(!logMap[l.date])logMap[l.date]=[];logMap[l.date].push(l);});
+  for(let i=0;i<firstDay;i++){const e=document.createElement('div');e.className='cal-day empty';grid.appendChild(e);}
+  for(let d=1;d<=dim;d++){
+    const ds=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dl=logMap[ds]||[],dow=new Date(calYear,calMonth,d).getDay();
+    const el=document.createElement('div');
+    let cls='cal-day';if(dow===0)cls+=' sun';if(dow===6)cls+=' sat';if(ds===ts)cls+=' today';if(dl.length)cls+=' has-log';
+    el.className=cls;
+    el.innerHTML=`<div class="cal-day-num">${d}</div>`;
+    if(dl.length){const dots=document.createElement('div');dots.className='cal-dots';dl.forEach(l=>{const dot=document.createElement('div');dot.className='cal-dot '+hospClass(l.hospital);dots.appendChild(dot);});el.appendChild(dots);}
+    el.addEventListener('click',()=>openDayDetail(ds));
+    grid.appendChild(el);
+  }
+}
+function openDayDetail(ds){
+  selectedDate=ds;
+  document.getElementById('day-detail-title').textContent=formatDate(ds);
+  document.getElementById('day-detail').classList.add('open');
+  const dl=logs.filter(l=>l.date===ds);
+  document.getElementById('day-detail-logs').innerHTML=dl.length?dl.map(l=>renderLogItem(l,true)).join(''):`<div class="empty" style="padding:16px 0"><div class="icon" style="font-size:24px">📋</div>この日の記録はありません</div>`;
+  setTimeout(()=>document.getElementById('day-detail').scrollIntoView({behavior:'smooth',block:'nearest'}),50);
+}
+function closeDayDetail(){selectedDate=null;document.getElementById('day-detail').classList.remove('open');}
+
+// ─── Modal ────────────────────────────────────────────────────────
+function openModalForDate(){
+  document.getElementById('m-date').value=selectedDate||todayStr();
+  document.getElementById('modal-title').textContent=selectedDate?formatDate(selectedDate)+' の記録':'記録を追加';
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open');}
+function closeModalIfBg(e){if(e.target===document.getElementById('modal-overlay'))closeModal();}
+
+// ─── History ──────────────────────────────────────────────────────
+function renderHistory(){
+  const list=document.getElementById('log-list'),statsEl=document.getElementById('stats-row');
+  if(!logs.length){list.innerHTML='<div class="empty"><div class="icon">📋</div>まだ記録がありません。</div>';statsEl.innerHTML='';return;}
+  let tw=0;logs.forEach(l=>{const b=calcBilling(l);if(b)tw+=b.workMins;});
+  const hA=logs.filter(l=>l.hospital===settings.ah.name).length;
+  const hB=logs.filter(l=>l.hospital===settings.ur.name).length;
+  statsEl.innerHTML=`<div class="stat-card"><div class="stat-num">${logs.length}</div><div class="stat-label">総勤務日数</div></div><div class="stat-card"><div class="stat-num">${(tw/60).toFixed(0)}</div><div class="stat-label">請求労働時間</div></div><div class="stat-card"><div class="stat-num">${hA}/${hB}</div><div class="stat-label">AH/浦和</div></div>`;
+  list.innerHTML=logs.map(l=>renderLogItem(l,false)).join('');
+}
+
+// ─── Toast ────────────────────────────────────────────────────────
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
+
+// ─── Export ───────────────────────────────────────────────────────
+function exportCSV(){
+  if(!logs.length){showToast('記録がありません');return;}
+  const rows=[['日付','病院','始業','終業','休憩','メモ']];
+  logs.forEach(l=>rows.push([l.date,l.hospital,l.start||'',l.end||'',formatBreaks(l.breaks),(l.note||'').replace(/\n/g,' ')]));
+  dlCSV(rows,'日報CSV');showToast('📊 日報CSVをコピーしました');
+}
+function exportBillingCSV(){
+  if(!logs.length){showToast('記録がありません');return;}
+  const rows=[['日付','病院','請求始業','請求終業','休憩(分)','請求労働時間(h)']];
+  logs.forEach(l=>{const b=calcBilling(l);b?rows.push([l.date,l.hospital,b.billingStart,b.billingEnd,b.billingBreak,b.workHours]):rows.push([l.date,l.hospital,'','','','']);});
+  dlCSV(rows,'請求明細CSV');showToast('📊 請求明細CSVをコピーしました');
+}
+function dlCSV(rows,label){
+  const csv='\uFEFF'+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(csv).then(()=>{
+      showToast('📋 '+label+' をコピーしました');
+    }).catch(()=>{ dlCSVFallback(csv,label); });
+  } else {
+    dlCSVFallback(csv,label);
+  }
+}
+function dlCSVFallback(csv,label){
+  const ta=document.createElement('textarea');
+  ta.value=csv; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try{ document.execCommand('copy'); showToast('📋 '+label+' をコピーしました'); }
+  catch(e){ showToast('⚠️ コピーに失敗しました'); }
+  document.body.removeChild(ta);
+}
+
+async function loadJsPDF(){
+  if(window.jspdf) return;
+  await new Promise((res,rej)=>{
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+    s.onload=res; s.onerror=rej; document.head.appendChild(s);
+  });
+}
+async function exportPDF(){
+  if(!logs.length){showToast('記録がありません');return;}
+  showToast('⏳ PDF生成中...');
+  await loadJsPDF();
+  const{jsPDF}=window.jspdf,doc=new jsPDF({orientation:'p',unit:'mm',format:'a4'});
+  let y=20;const lm=15,pw=180;
+  pdfH(doc,y,'Business Daily Report',logs.length);y+=26;
+  logs.forEach(l=>{
+    if(y>260){doc.addPage();y=20;}
+    doc.setFillColor(240,246,244);doc.rect(lm,y-4,pw,8,'F');
+    doc.setFontSize(10);doc.setTextColor(61,107,94);doc.text(l.date,lm+2,y+0.5);
+    doc.setFontSize(9);doc.setTextColor(100,90,80);doc.text(`${l.start||'--'}〜${l.end||'--'}`,lm+pw-45,y+0.5);y+=8;
+    doc.setFontSize(8.5);doc.setTextColor(70,100,90);doc.text('Hospital: '+l.hospital,lm+2,y);y+=5;
+    if(l.note){doc.setTextColor(60,55,50);const nl=doc.splitTextToSize('Note: '+l.note,pw-4);doc.text(nl,lm+2,y);y+=nl.length*5;}
+    doc.setDrawColor(200,195,185);doc.setLineWidth(0.2);doc.line(lm,y+2,lm+pw,y+2);y+=8;
+  });
+  doc.save('業務日報.pdf');showToast('📄 日報PDFを出力しました');
+}
+async function exportBillingPDF(){
+  if(!logs.length){showToast('記録がありません');return;}
+  showToast('⏳ PDF生成中...');
+  await loadJsPDF();
+  const{jsPDF}=window.jspdf,doc=new jsPDF({orientation:'p',unit:'mm',format:'a4'});
+  let y=20;const lm=15,pw=180;
+  pdfH(doc,y,'Billing Statement',logs.length);y+=26;
+  const cols=[lm,lm+28,lm+80,lm+110,lm+130,lm+150];
+  doc.setFillColor(61,107,94);doc.rect(lm,y-4,pw,8,'F');
+  doc.setFontSize(8);doc.setTextColor(255,255,255);
+  ['Date','Hospital','Bill Start','Bill End','Break','Work(h)'].forEach((h,i)=>doc.text(h,cols[i],y+0.5));y+=10;
+  let tw=0;
+  logs.forEach((l,idx)=>{
+    if(y>265){doc.addPage();y=20;}
+    const b=calcBilling(l);
+    doc.setFillColor(...(idx%2===0?[250,250,246]:[255,253,248]));doc.rect(lm,y-4,pw,8,'F');
+    doc.setFontSize(8);doc.setTextColor(40,35,30);
+    if(b){tw+=b.workMins;[l.date,l.hospital.slice(0,6)+'…',b.billingStart,b.billingEnd,b.billingBreak+'min',b.workHours+'h'].forEach((v,i)=>doc.text(String(v),cols[i],y+0.5));}
+    else{doc.text(l.date,cols[0],y+0.5);doc.text(l.hospital.slice(0,8),cols[1],y+0.5);doc.text('(no time)',cols[2],y+0.5);}
+    y+=8;
+  });
+  doc.setFillColor(240,246,244);doc.rect(lm,y-2,pw,9,'F');
+  doc.setFontSize(9);doc.setTextColor(61,107,94);doc.text('Total:',lm+2,y+4);
+  doc.setFont('helvetica','bold');doc.text(`${(tw/60).toFixed(2)} h`,lm+30,y+4);
+  doc.save('請求者明細.pdf');showToast('📄 請求明細PDFを出力しました');
+}
+function pdfH(doc,y,title,count){
+  const lm=15,pw=180;
+  doc.setFontSize(16);doc.setTextColor(61,107,94);doc.text(title,lm,y);
+  doc.setFontSize(9);doc.setTextColor(120,110,100);doc.text(`Generated: ${new Date().toLocaleDateString('ja-JP')}   Records: ${count}`,lm,y+8);
+  doc.setDrawColor(61,107,94);doc.setLineWidth(0.5);doc.line(lm,y+14,lm+pw,y+14);
+}
+
+// ─── Session restore (FIXED) ──────────────────────────────────────
+// 当日のログがあれば始業・終業・休憩・備考をすべてUIに復元する。
+// 複数病院がある場合は最後に記録したもの（ソート済みのため先頭に近い方）を優先。
+function restoreSession(){
+  const today=todayStr();
+  // 当日のログを全件取得（ソート済みなので日付一致のものを抽出するだけ）
+  const todayLogs=logs.filter(l=>l.date===today);
+  if(!todayLogs.length) return;
+
+  // 終業未記録のログを優先、なければ最初のログ
+  const active=todayLogs.find(l=>l.start&&!l.end)||todayLogs[0];
+  if(!active) return;
+
+  document.getElementById('date').value=today;
+  selectHosp('main',active.hospital);
+
+  if(active.start) setTimeBtn('btn-start',active.start);
+  if(active.end)   setTimeBtn('btn-end',active.end);
+  if(active.note)  document.getElementById('note').value=active.note;
+
+  clearBreakRows('main');
+  (active.breaks||[]).forEach(b=>{
+    if(b.resolvedMins) return; // 規定休憩はUI上に行を出さない
+    addBreakRow('main');
+    const rows=document.getElementById('break-rows-main').querySelectorAll('.break-row');
+    const last=rows[rows.length-1];
+    const btns=last.querySelectorAll('.break-time-btn');
+    if(b.start){btns[0].textContent=b.start;btns[0].dataset.val=b.start;btns[0].classList.add('has-time');}
+    if(b.end){btns[1].textContent=b.end;btns[1].dataset.val=b.end;btns[1].classList.add('has-time');}
+  });
+
+  const status=active.end?'（終業済み）':active.start?'（始業済み）':'';
+  showToast('🔄 本日の記録を引き継ぎました'+status);
+}
+
+// ─── Init ─────────────────────────────────────────────────────────
+document.getElementById('date').value=todayStr();
+['btn-start','btn-end','btn-m-start','btn-m-end'].forEach(setupTimeBtn);
+loadSettingsUI();
+restoreSession();
+updateAutosaveStatus();
+</script>
+
+</body>
+</html>
